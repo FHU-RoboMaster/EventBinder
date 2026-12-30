@@ -39,37 +39,37 @@ Configuration parameters:
 
 ## 4. 配置示例 / Configuration Example
 
-`xrobot instance add QDU-Robomaster/EventBinder` 写入的实例，`modules` 与 `event_binding_groups` 按 C++ 初始化列表文本填写。下例把 DR16 的拨杆映射到 CMD 的控制模式和云台模式：
+`xrobot instance add FHU-RoboMaster/EventBinder` 写入的实例，`modules` 与 `event_binding_groups` 按 C++ 初始化列表文本填写。下例把 DR16 的拨杆映射到 CMD 的控制模式和云台模式：
 
-An instance written by `xrobot instance add QDU-Robomaster/EventBinder`, with `modules` and `event_binding_groups` filled in as C++ initializer list text. The example maps the DR16 switches to the CMD control mode and the gimbal mode:
+An instance written by `xrobot instance add FHU-RoboMaster/EventBinder`, with `modules` and `event_binding_groups` filled in as C++ initializer list text. The example maps the DR16 switches to the CMD control mode and the gimbal mode:
 
 ```yaml
 modules:
-  - module: QDU-Robomaster/EventBinder
+  - module: FHU-RoboMaster/EventBinder
     id: event_binder
     args:
       - modules: '{{"dr16", dr16}, {"cmd", cmd}, {"gimbal", gimbal}}'
       - event_binding_groups: '{{{{"dr16", DR16::SwitchPos::DR16_SW_L_POS_MID, "cmd", CMD::Mode::CMD_OP_CTRL}, {"dr16", DR16::SwitchPos::DR16_SW_L_POS_BOT, "cmd", CMD::Mode::CMD_AUTO_CTRL}, {"dr16", DR16::SwitchPos::DR16_SW_R_POS_TOP, "gimbal", GimbalEvent::SET_MODE_RELAX}, {"dr16", DR16::SwitchPos::DR16_SW_R_POS_MID, "gimbal", GimbalEvent::SET_MODE_COMMON}}}}'
 ```
 
-`dr16`、`cmd`、`gimbal` 是其他模块实例的 id，分别由 `QDU-Robomaster/DR16`、`QDU-Robomaster/CMD`、`QDU-Robomaster/Gimbal` 提供，须在本实例之前列出。`event_binding_groups` 的四层花括号依次为组列表、一组、绑定列表和一条绑定。
+`dr16`、`cmd`、`gimbal` 是其他模块实例的 id，分别由 `FHU-RoboMaster/DR16`、`FHU-RoboMaster/CMD`、`FHU-RoboMaster/Gimbal` 提供，须在本实例之前列出。`event_binding_groups` 的四层花括号依次为组列表、一组、绑定列表和一条绑定。
 
-`dr16`, `cmd` and `gimbal` are the ids of other Module instances provided by `QDU-Robomaster/DR16`, `QDU-Robomaster/CMD` and `QDU-Robomaster/Gimbal`; they are listed before this instance. The four levels of braces in `event_binding_groups` are the group list, one group, the binding list and one binding.
+`dr16`, `cmd` and `gimbal` are the ids of other Module instances provided by `FHU-RoboMaster/DR16`, `FHU-RoboMaster/CMD` and `FHU-RoboMaster/Gimbal`; they are listed before this instance. The four levels of braces in `event_binding_groups` are the group list, one group, the binding list and one binding.
 
 ## 5. 依赖与硬件 / Dependencies and Hardware
 
 依赖：
 
-- `QDU-Robomaster/DR16`：遥控器模块，常用的事件源（`DR16::SwitchPos`、`DR16::Key`）。
-- `QDU-Robomaster/CMD`：常用的事件目标（`CMD::Mode`）。
+- `FHU-RoboMaster/DR16`：遥控器模块，常用的事件源（`DR16::SwitchPos`、`DR16::Key`）。
+- `FHU-RoboMaster/CMD`：常用的事件目标（`CMD::Mode`）。
 - LibXR。
 
 绑定对象可以是任何提供 `GetEvent()` 的模块。硬件：无。
 
 Dependencies:
 
-- `QDU-Robomaster/DR16`: the remote controller Module, a common event source (`DR16::SwitchPos`, `DR16::Key`).
-- `QDU-Robomaster/CMD`: a common event target (`CMD::Mode`).
+- `FHU-RoboMaster/DR16`: the remote controller Module, a common event source (`DR16::SwitchPos`, `DR16::Key`).
+- `FHU-RoboMaster/CMD`: a common event target (`CMD::Mode`).
 - LibXR.
 
 Any Module that provides `GetEvent()` can be bound. Hardware: none.

@@ -4,9 +4,9 @@
 /* === MODULE MANIFEST V2 ===
 module_description: 事件绑定模块：按构造参数把一个模块的事件映射到另一个模块的事件 / Event binding Module that maps the events of one Module to the events of another according to its constructor parameters
 depends:
-- id: QDU-Robomaster/DR16
+- id: FHU-RoboMaster/DR16
   ref: same-or-dev
-- id: QDU-Robomaster/CMD
+- id: FHU-RoboMaster/CMD
   ref: same-or-dev
 === END MANIFEST === */
 // clang-format on
